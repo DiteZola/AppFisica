@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>⚡ QUIZ DE FÍSICA ⚡ | 1350+ Questões</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Orbitron', monospace;
+            width: 100vw;
+            height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            transition: background 0.6s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        body.bg-lvl1 { background: radial-gradient(circle at 10% 20%, #03071e, #001d3d, #000814); }
+        body.bg-lvl2 { background: radial-gradient(circle at 80% 30%, #0a2f1f, #05472a, #01200b); }
+        body.bg-lvl3 { background: radial-gradient(circle at 20% 70%, #2c1a0e, #5e2c1a, #2b1408); }
+        body.bg-lvl4 { background: radial-gradient(circle at 70% 80%, #1f173d, #2a1e5c, #0e0a2a); }
+        body.bg-lvl5 { background: radial-gradient(circle at 40% 40%, #3d1428, #6e2c44, #2c0d1c); }
+        body.bg-lvl6 { background: radial-gradient(circle at 90% 10%, #062b2b, #0e5e5e, #022121); }
+        body.bg-lvl7 { background: radial-gradient(circle at 50% 50%, #1a1a2e, #16213e, #0f0f1f); }
+
+        .game-container {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            max-height: 95vh;
+            margin: auto;
+            background: rgba(5, 5, 20, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 68px;
+            padding: 20px 24px 30px;
+            box-shadow: 0 0 15px rgba(0,255,255,0.5), 0 0 30px rgba(0,255,255,0.3), inset 0 0 8px rgba(255,255,200,0.2);
+            border: 1.5px solid rgba(0,255,255,0.8);
+            transition: all 0.3s;
+            animation: floatBorder 2.5s infinite alternate;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        @keyframes floatBorder {
+            0%   { box-shadow: 0 0 8px cyan, 0 0 18px cyan, inset 0 0 3px rgba(255,255,200,0.3); border-color: rgba(0,255,255,0.6); }
+            100% { box-shadow: 0 0 25px #00ffff, 0 0 45px #00aaff, inset 0 0 12px rgba(255,255,180,0.5); border-color: rgba(0,255,255,1); }
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            padding: 12px 18px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 70px;
+            gap: 12px;
+            backdrop-filter: blur(4px);
+            border: 1px solid cyan;
+            box-shadow: 0 0 8px cyan;
+        }
+
+        .score-box, .level-box {
+            background: #000000aa;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            font-family: monospace;
+        }
+        .score-box span, .level-box span { color: #ffff80; text-shadow: 0 0 4px gold; }
+        .score-box  { color: #6eff9e; text-shadow: 0 0 5px #00ff88; }
+        .level-box  { color: #ffaa66; text-shadow: 0 0 4px orange; }
+
+        .question-counter {
+            background: #111;
+            padding: 5px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #0ff;
+            box-shadow: inset 0 0 3px cyan, 0 0 5px cyan;
+        }
+
+        .question-card {
+            background: rgba(0,0,0,0.6);
+            border-radius: 56px;
+            padding: 22px 18px;
+            margin: 18px 0;
+            text-align: center;
+            border-left: 8px solid #0ff;
+            border-right: 2px solid #0ff88a;
+            box-shadow: 0 0 18px rgba(0,255,255,0.3);
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f5f9ff;
+            line-height: 1.35;
+            text-shadow: 0 0 6px #0ff, 0 2px 4px black;
+            word-break: break-word;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 20px 0 18px;
+        }
+
+        .option-btn {
+            background: rgba(0,0,0,0.75);
+            border: 2px solid rgba(0,255,255,0.7);
+            padding: 14px 18px;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #eef5ff;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            backdrop-filter: blur(4px);
+        }
+        .option-btn:hover:not(:disabled) {
+            background: rgba(0,255,255,0.25);
+            transform: scale(1.01);
+            border-color: #0ff;
+            box-shadow: 0 0 12px cyan;
+        }
+        .option-btn.correct {
+            background: rgba(0, 255, 100, 0.35) !important;
+            border-color: #00ff66 !important;
+            box-shadow: 0 0 18px #00ff66 !important;
+            color: #ccffdd !important;
+        }
+        .option-btn.wrong {
+            background: rgba(255, 50, 50, 0.35) !important;
+            border-color: #ff3344 !important;
+            box-shadow: 0 0 18px #ff3344 !important;
+            color: #ffcccc !important;
+        }
+        .option-btn:disabled { cursor: not-allowed; opacity: 0.85; }
+
+        .prefix {
+            font-weight: bold;
+            background: #00ccff;
+            color: #000;
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            box-shadow: 0 0 5px white;
+            flex-shrink: 0;
+        }
+
+        .feedback-msg {
+            text-align: center;
+            padding: 12px;
+            border-radius: 48px;
+            margin: 12px 0;
+            font-weight: bold;
+            font-size: 0.95rem;
+            background: #000000aa;
+            backdrop-filter: blur(8px);
+            color: #ffeaac;
+            border: 1px solid cyan;
+            transition: color 0.3s;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #0ff, #0099ff);
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.15s;
+            color: #010101;
+            width: 80%;
+            box-shadow: 0 0 15px cyan;
+            font-family: monospace;
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+        .action-btn:active { transform: scale(0.97); box-shadow: 0 0 8px cyan; }
+        .action-btn.restart-btn {
+            background: linear-gradient(135deg, #ff55aa, #cc33ff);
+            box-shadow: 0 0 12px #f0f;
+        }
+
+        .footer-buttons {
+            display: flex;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        button { cursor: pointer; }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.7rem;
+            color: rgba(142, 255, 255, 0.6);
+            margin-top: 16px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(0, 255, 255, 0.3);
+            font-family: monospace;
+        }
+
+        @media (max-width: 600px) {
+            .game-container { padding: 14px; border-radius: 40px; }
+            .question-text { font-size: 1.1rem; }
+            .option-btn { font-size: 0.8rem; padding: 10px 12px; gap: 10px; }
+            .prefix { width: 28px; height: 28px; font-size: 0.8rem; }
+            .stats { padding: 8px 12px; }
+            .score-box, .level-box { font-size: 0.9rem; padding: 4px 12px; }
+            .action-btn { font-size: 1rem; padding: 10px 20px; }
+            .copyright { font-size: 0.6rem; }
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.5); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: cyan; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-lvl1">
+
+<div class="game-container">
+    <div class="stats">
+        <div class="score-box">✨ PONTOS: <span id="scoreValue">0</span></div>
+        <div class="level-box">🌀 NÍVEL: <span id="levelValue">1 🌱 Iniciante</span></div>
+        <div class="question-counter">📡 Q<span id="qIndexDisplay">0</span>/<span id="totalQuestions">0</span></div>
+    </div>
+
+    <div class="question-card">
+        <div class="question-text" id="questionText">⚡ QUIZ DE FÍSICA ⚡<br>Mais de 1350 desafios para você!</div>
+    </div>
+
+    <div class="options-grid" id="optionsContainer"></div>
+
+    <div id="feedbackArea" class="feedback-msg">🎮 Clique em "INICIAR" para começar sua jornada na física!</div>
+
+    <div class="footer-buttons" id="actionButtonContainer">
+        <button class="action-btn" id="startResetBtn">🚀 INICIAR JOGO</button>
+    </div>
+
+    <div class="copyright" id="copyrightText">Copyright © 2026 Dite Zola NG</div>
+</div>
+
+<script>
+// ============================================================
+// BANCO DE PERGUNTAS
+// ============================================================
+const baseQuestions = [
+    { text: "Qual é a unidade de medida de força no Sistema Internacional?", options: ["Newton", "Joule", "Watt", "Pascal"], correct: 0, level: 1 },
+    { text: "A Lei da Inércia é atribuída a:", options: ["Isaac Newton", "Galileu Galilei", "Aristóteles", "Albert Einstein"], correct: 0, level: 1 },
+    { text: "Qual movimento representa velocidade constante em linha reta?", options: ["MRU", "MRUV", "MCU", "Queda livre"], correct: 0, level: 1 },
+    { text: "Energia cinética depende diretamente de:", options: ["Massa e velocidade²", "Massa e altura", "Aceleração e tempo", "Força e deslocamento"], correct: 0, level: 1 },
+    { text: "Valor aproximado da aceleração da gravidade na Terra:", options: ["9,8 m/s²", "10 m/s", "9,8 m/s", "8,9 m/s²"], correct: 0, level: 1 },
+    { text: "O que mede um termômetro?", options: ["Temperatura", "Calor sensível", "Energia interna", "Pressão térmica"], correct: 0, level: 1 },
+    { text: "Qual grandeza física é vetorial?", options: ["Velocidade", "Massa", "Temperatura", "Tempo"], correct: 0, level: 1 },
+    { text: "1 kWh é unidade de:", options: ["Energia", "Potência", "Força", "Torque"], correct: 0, level: 1 },
+    { text: "A refração da luz explica:", options: ["Arco-íris", "Eclipse solar", "Céu azul", "Formação de sombras"], correct: 0, level: 2 },
+    { text: "Primeira Lei da Termodinâmica está relacionada à:", options: ["Conservação de energia", "Entropia", "Temperatura absoluta", "Ciclo de Carnot"], correct: 0, level: 2 },
+    { text: "O princípio da incerteza foi proposto por:", options: ["Heisenberg", "Schrödinger", "Bohr", "Planck"], correct: 0, level: 6 },
+    { text: "Partícula mediadora da força nuclear forte:", options: ["Glúon", "Fóton", "Bóson W", "Gráviton"], correct: 0, level: 7 },
+    { text: "E=mc² representa:", options: ["Equivalência massa-energia", "Energia cinética relativística", "Relatividade do tempo", "Gravidade quântica"], correct: 0, level: 5 },
+    { text: "Qual é uma onda eletromagnética?", options: ["Raio X", "Som", "Onda de choque", "Onda sísmica"], correct: 0, level: 3 },
+    { text: "A Lei de Ohm relaciona:", options: ["Tensão, corrente e resistência", "Potência e energia", "Campo magnético", "Carga elétrica"], correct: 0, level: 3 },
+    { text: "Constante de Planck (h) está associada à:", options: ["Quantização de energia", "Velocidade da luz", "Carga elementar", "Massa do elétron"], correct: 0, level: 6 },
+    { text: "Na relatividade geral, a gravidade é resultado da:", options: ["Curvatura do espaço-tempo", "Troca de grávitons", "Força universal", "Campo escalar"], correct: 0, level: 6 },
+    { text: "Experimento que comprova a dualidade onda-partícula da luz:", options: ["Efeito fotoelétrico e difração", "Espalhamento Compton", "Espectro de linhas", "Polarização"], correct: 0, level: 5 },
+    { text: "Número de Reynolds determina:", options: ["Regime de escoamento", "Viscosidade crítica", "Pressão dinâmica", "Empuxo máximo"], correct: 0, level: 4 },
+    { text: "Fórmula de entropia de Boltzmann: S = k·ln W. O que é W?", options: ["Número de microestados", "Trabalho máximo", "Energia livre", "Probabilidade"], correct: 0, level: 7 },
+    { text: "Velocidade da luz no vácuo:", options: ["3,0×10⁸ m/s", "3,0×10⁵ km/s", "300.000 km/h", "3,0×10⁶ m/s"], correct: 0, level: 4 },
+    { text: "Lei de Lenz está relacionada a:", options: ["Indução eletromagnética", "Força magnética", "Campo elétrico", "Corrente contínua"], correct: 0, level: 5 },
+    { text: "O que é um buraco negro?", options: ["Região com campo gravitacional extremo", "Estrela morta", "Objeto escuro", "Planeta gasoso"], correct: 0, level: 6 },
+    { text: "O som é uma onda:", options: ["Mecânica longitudinal", "Eletromagnética transversal", "Mecânica transversal", "Estacionária"], correct: 0, level: 2 },
+    { text: "O efeito Doppler ocorre quando há:", options: ["Movimento relativo entre fonte e observador", "Reflexão de ondas", "Mudança de meio de propagação", "Superposição de ondas"], correct: 0, level: 3 },
+    { text: "A unidade de pressão no SI é:", options: ["Pascal", "Newton", "Bar", "Atmosfera"], correct: 0, level: 1 },
+    { text: "O Princípio de Arquimedes descreve:", options: ["Empuxo em fluidos", "Pressão hidrostática", "Tensão superficial", "Capilaridade"], correct: 0, level: 2 },
+    { text: "A transformação de energia elétrica em calor é chamada:", options: ["Efeito Joule", "Efeito Hall", "Efeito Peltier", "Efeito Seebeck"], correct: 0, level: 3 },
+    { text: "Qual é o campo elétrico dentro de um condutor em equilíbrio eletrostático?", options: ["Zero", "Máximo", "Variável", "Negativo"], correct: 0, level: 4 },
+    { text: "A difração é mais pronunciada quando o comprimento de onda é:", options: ["Comparável ao tamanho do obstáculo", "Muito menor que o obstáculo", "Muito maior que o obstáculo", "Independe do obstáculo"], correct: 0, level: 4 },
+    
+    // ── GRANDEZAS FÍSICAS (35 questões) ──────────────────────────────
+    { text: "O que é uma grandeza física?", options: ["Tudo que pode ser medido e quantificado", "Apenas forças e energias", "Qualquer número matemático", "Somente grandezas vetoriais"], correct: 0, level: 1 },
+    { text: "Qual é a diferença entre grandeza escalar e vetorial?", options: ["Escalar tem só módulo; vetorial tem módulo, direção e sentido", "Escalar é maior que vetorial", "Vetorial não tem unidade", "Escalar depende do referencial"], correct: 0, level: 1 },
+    { text: "Qual das opções abaixo é uma grandeza escalar?", options: ["Temperatura", "Força", "Velocidade", "Aceleração"], correct: 0, level: 1 },
+    { text: "A unidade de comprimento no Sistema Internacional é:", options: ["Metro (m)", "Centímetro (cm)", "Quilômetro (km)", "Milímetro (mm)"], correct: 0, level: 1 },
+    { text: "Qual instrumento mede a massa de um corpo?", options: ["Balança", "Termômetro", "Dinamômetro", "Barômetro"], correct: 0, level: 1 },
+    { text: "A unidade de tempo no SI é:", options: ["Segundo (s)", "Minuto (min)", "Hora (h)", "Milissegundo (ms)"], correct: 0, level: 1 },
+    { text: "Quantos metros equivalem a 1 quilômetro?", options: ["1000 m", "100 m", "10 m", "10 000 m"], correct: 0, level: 1 },
+    { text: "O que é volume?", options: ["Espaço tridimensional ocupado por um corpo", "Superfície de um objeto", "Massa por unidade de área", "Peso de um líquido"], correct: 0, level: 1 },
+    { text: "A unidade de volume no SI é:", options: ["Metro cúbico (m³)", "Litro (L)", "Mililitro (mL)", "Centímetro cúbico (cm³)"], correct: 0, level: 1 },
+    { text: "O que mede um dinamômetro?", options: ["Força (peso)", "Massa", "Pressão", "Temperatura"], correct: 0, level: 1 },
+    { text: "Grandeza derivada é aquela que:", options: ["Resulta da combinação de grandezas fundamentais", "Não possui unidade", "Não pode ser medida diretamente", "É constante em qualquer sistema"], correct: 0, level: 2 },
+    { text: "A densidade é uma grandeza:", options: ["Derivada (massa/volume)", "Fundamental", "Adimensional", "Vetorial"], correct: 0, level: 2 },
+    { text: "Qual é a unidade de velocidade no SI?", options: ["m/s", "km/h", "cm/s", "m/min"], correct: 0, level: 1 },
+    { text: "Converter 72 km/h para m/s resulta em:", options: ["20 m/s", "72 m/s", "7,2 m/s", "25 m/s"], correct: 0, level: 2 },
+    { text: "A unidade de aceleração no SI é:", options: ["m/s²", "m/s", "km/h²", "N/kg"], correct: 0, level: 1 },
+    { text: "Qual é a grandeza fundamental do SI que corresponde à quantidade de matéria?", options: ["Mol", "Quilograma", "Candela", "Ampère"], correct: 0, level: 2 },
+    { text: "O prefixo 'kilo' representa:", options: ["10³ (mil vezes)", "10⁻³ (milésimo)", "10⁶ (um milhão)", "10² (cem vezes)"], correct: 0, level: 1 },
+    { text: "O prefixo 'mili' representa:", options: ["10⁻³ (um milésimo)", "10³ (mil)", "10⁻⁶ (um milionésimo)", "10⁻² (um centésimo)"], correct: 0, level: 1 },
+    { text: "Qual grandeza vetorial mede a variação de posição?", options: ["Deslocamento", "Distância percorrida", "Velocidade escalar", "Tempo"], correct: 0, level: 2 },
+    { text: "A potência elétrica tem unidade:", options: ["Watt (W)", "Joule (J)", "Volt (V)", "Ampère (A)"], correct: 0, level: 1 },
+    { text: "O que é notação científica?", options: ["Representar números em forma A × 10ⁿ", "Arredondar números grandes", "Converter unidades do SI", "Escrever grandezas em letras"], correct: 0, level: 1 },
+    { text: "1 metro equivale a quantos centímetros?", options: ["100 cm", "10 cm", "1000 cm", "50 cm"], correct: 0, level: 1 },
+    { text: "Qual das grandezas abaixo é uma grandeza fundamental do SI?", options: ["Corrente elétrica (A)", "Velocidade (m/s)", "Energia (J)", "Força (N)"], correct: 0, level: 2 },
+    { text: "O que é algarismo significativo?", options: ["Dígito que tem valor real na medida", "O número mais alto de uma sequência", "Zero à esquerda de uma medida", "O expoente na notação científica"], correct: 0, level: 2 },
+    { text: "Um corpo tem densidade de 8 g/cm³. Isso significa que:", options: ["8 gramas ocupam 1 cm³", "1 grama ocupa 8 cm³", "O peso é 8 N", "O volume é 8 m³"], correct: 0, level: 2 },
+    { text: "A unidade de frequência no SI é:", options: ["Hertz (Hz)", "Segundo (s)", "Radiano (rad)", "Metro (m)"], correct: 0, level: 1 },
+    { text: "O que é período de uma oscilação?", options: ["Tempo de um ciclo completo", "Número de ciclos por segundo", "Amplitude da onda", "Comprimento de onda"], correct: 0, level: 2 },
+    { text: "A relação entre frequência (f) e período (T) é:", options: ["f = 1/T", "f = T", "f = T²", "f = 2T"], correct: 0, level: 2 },
+    { text: "Qual instrumento mede a pressão atmosférica?", options: ["Barômetro", "Manômetro", "Termômetro", "Higrômetro"], correct: 0, level: 1 },
+    { text: "O que é uma medida indireta?", options: ["Valor obtido por cálculo a partir de outras medidas", "Medida feita com régua", "Contagem de objetos", "Estimativa visual"], correct: 0, level: 2 },
+    { text: "Qual é a unidade de ângulo no SI?", options: ["Radiano (rad)", "Grau (°)", "Minuto (')", "Segundo ('')"], correct: 0, level: 2 },
+    { text: "A candela é a unidade de:", options: ["Intensidade luminosa", "Frequência da luz", "Energia radiante", "Ângulo sólido"], correct: 0, level: 2 },
+    { text: "A unidade de força no SI é o Newton. 1 N equivale a:", options: ["1 kg·m/s²", "1 kg·m/s", "1 J/m²", "1 W/s"], correct: 0, level: 2 },
+    { text: "O que é erro de medição?", options: ["Diferença entre o valor medido e o valor real", "Falha do instrumento", "Valor incorreto anotado", "Medida fora do padrão"], correct: 0, level: 2 },
+    { text: "Um atleta corre 400 m em 50 s. Qual é a sua velocidade média?", options: ["8 m/s", "4 m/s", "10 m/s", "80 m/s"], correct: 0, level: 2 },
+
+    // ── ENERGIA, TRABALHO E MÁQUINAS SIMPLES (40 questões) ───────────
+    { text: "O trabalho de uma força é definido como:", options: ["Força × deslocamento × cos(θ)", "Força × tempo", "Massa × aceleração", "Potência × tempo"], correct: 0, level: 2 },
+    { text: "Quando a força é perpendicular ao deslocamento, o trabalho é:", options: ["Zero", "Máximo", "Negativo", "Igual à potência"], correct: 0, level: 2 },
+    { text: "A unidade de trabalho e energia no SI é:", options: ["Joule (J)", "Newton (N)", "Watt (W)", "Pascal (Pa)"], correct: 0, level: 1 },
+    { text: "A energia potencial gravitacional é calculada por:", options: ["Ep = mgh", "Ep = ½mv²", "Ep = Fd", "Ep = P/t"], correct: 0, level: 2 },
+    { text: "A energia cinética é calculada por:", options: ["Ec = ½mv²", "Ec = mgh", "Ec = Fd·cos θ", "Ec = Pt"], correct: 0, level: 2 },
+    { text: "O teorema trabalho-energia afirma que:", options: ["O trabalho total é igual à variação de energia cinética", "O trabalho depende da trajetória", "Energia cinética é sempre constante", "Força e deslocamento são independentes"], correct: 0, level: 3 },
+    { text: "A potência mecânica é definida como:", options: ["Trabalho por unidade de tempo (P = W/t)", "Força por unidade de área", "Energia por unidade de massa", "Velocidade por unidade de tempo"], correct: 0, level: 2 },
+    { text: "Um motor realiza 6000 J em 2 minutos. Qual é sua potência?", options: ["50 W", "3000 W", "12000 W", "100 W"], correct: 0, level: 2 },
+    { text: "A conservação de energia mecânica ocorre quando:", options: ["Não há forças dissipativas (atrito)", "O corpo está em repouso", "A velocidade é constante", "A massa é nula"], correct: 0, level: 3 },
+    { text: "O rendimento (η) de uma máquina é:", options: ["Energia útil / Energia total fornecida × 100%", "Potência / Trabalho", "Energia consumida - Energia perdida", "Trabalho / Força"], correct: 0, level: 3 },
+    { text: "Uma máquina simples serve para:", options: ["Transformar ou amplificar forças e movimentos", "Criar energia do nada", "Eliminar o atrito", "Medir a aceleração"], correct: 0, level: 1 },
+    { text: "A alavanca é um exemplo de:", options: ["Máquina simples", "Máquina térmica", "Máquina elétrica", "Máquina hidráulica"], correct: 0, level: 1 },
+    { text: "Na alavanca de primeira classe, o fulcro está:", options: ["Entre a força e a resistência", "Na extremidade do braço", "Do lado da resistência", "No centro de gravidade"], correct: 0, level: 2 },
+    { text: "O princípio da alavanca é (lei de Torricelli / Arquimedes):", options: ["F × braço de força = R × braço de resistência", "F = ma", "W = Fd", "F/A = P"], correct: 0, level: 3 },
+    { text: "Uma polia fixa serve para:", options: ["Mudar a direção da força sem amplificá-la", "Amplificar a força aplicada", "Aumentar a velocidade", "Reduzir o peso do objeto"], correct: 0, level: 2 },
+    { text: "Uma polia móvel serve para:", options: ["Reduzir o esforço necessário à metade", "Aumentar o deslocamento", "Mudar apenas a direção", "Duplicar a velocidade"], correct: 0, level: 2 },
+    { text: "Um plano inclinado facilita o trabalho porque:", options: ["Distribui o esforço ao longo de uma distância maior", "Elimina o peso do objeto", "Aumenta a velocidade do movimento", "Reduz a massa do corpo"], correct: 0, level: 2 },
+    { text: "O parafuso é uma máquina simples derivada de:", options: ["Plano inclinado em espiral", "Alavanca circular", "Polia composta", "Cunha giratória"], correct: 0, level: 3 },
+    { text: "A cunha é usada para:", options: ["Separar ou cortar materiais concentrando força", "Elevar cargas pesadas", "Mudar direção de forças", "Armazenar energia potencial"], correct: 0, level: 2 },
+    { text: "A roda e o eixo formam uma máquina simples que funciona como:", options: ["Alavanca de rotação contínua", "Polia fixa", "Plano inclinado circular", "Cunha dupla"], correct: 0, level: 3 },
+    { text: "Uma força de 200 N é aplicada em 3 m de deslocamento paralelo. Qual o trabalho realizado?", options: ["600 J", "200 J", "66,7 J", "1200 J"], correct: 0, level: 2 },
+    { text: "A energia mecânica total é a soma de:", options: ["Energia cinética + energia potencial", "Trabalho + potência", "Força + deslocamento", "Massa + velocidade"], correct: 0, level: 2 },
+    { text: "Quando um objeto cai livremente (sem atrito), a energia mecânica:", options: ["Se conserva", "Aumenta", "Diminui", "É convertida em calor"], correct: 0, level: 2 },
+    { text: "O atrito converte energia mecânica em:", options: ["Calor (energia térmica)", "Energia potencial", "Energia luminosa", "Energia química"], correct: 0, level: 2 },
+    { text: "1 cavalo-vapor (CV) equivale aproximadamente a:", options: ["736 W", "1000 W", "500 W", "1 kW"], correct: 0, level: 3 },
+    { text: "O trabalho realizado pela força gravitacional ao subir uma ladeira é:", options: ["Negativo (força oposta ao deslocamento vertical)", "Positivo", "Zero", "Igual ao peso"], correct: 0, level: 3 },
+    { text: "Qual forma de energia está armazenada em uma mola comprimida?", options: ["Energia potencial elástica", "Energia cinética", "Energia térmica", "Energia química"], correct: 0, level: 2 },
+    { text: "A energia potencial elástica é calculada por:", options: ["Ep = ½kx²", "Ep = mgh", "Ep = ½mv²", "Ep = Fx"], correct: 0, level: 3 },
+    { text: "Em um sistema de polias combinadas com 4 segmentos de corda, a força necessária é:", options: ["¼ do peso da carga", "½ do peso", "Igual ao peso", "O dobro do peso"], correct: 0, level: 3 },
+    { text: "O trabalho realizado pelo atrito é sempre:", options: ["Negativo (retira energia do sistema)", "Positivo", "Zero", "Igual à força normal"], correct: 0, level: 3 },
+    { text: "Potência de 1 kW durante 1 hora equivale a:", options: ["1 kWh = 3 600 000 J", "1 kWh = 1000 J", "1 kWh = 3600 J", "1 kWh = 1 MJ"], correct: 0, level: 3 },
+    { text: "A eficiência de uma máquina ideal (sem perdas) seria:", options: ["100%", "50%", "75%", "Maior que 100%"], correct: 0, level: 2 },
+    { text: "Qual lei proíbe uma máquina com eficiência maior que 100%?", options: ["Conservação de energia (1ª Lei da Termodinâmica)", "2ª Lei de Newton", "Lei de Coulomb", "Lei de Hooke"], correct: 0, level: 3 },
+    { text: "Num plano inclinado ideal de ângulo θ, a força necessária para empurrar um bloco é:", options: ["F = mg·sen θ", "F = mg·cos θ", "F = mg", "F = mg/tan θ"], correct: 0, level: 3 },
+    { text: "A vantagem mecânica (VM) de uma alavanca é:", options: ["VM = braço de força / braço de resistência", "VM = resistência / força", "VM = trabalho / potência", "VM = energia / tempo"], correct: 0, level: 3 },
+    { text: "O trabalho é nulo quando a força aplicada e o deslocamento formam ângulo de:", options: ["90°", "0°", "180°", "45°"], correct: 0, level: 2 },
+    { text: "Uma caixa de 50 kg é elevada 4 m. Qual o trabalho realizado? (g = 10 m/s²)", options: ["2000 J", "200 J", "500 J", "4000 J"], correct: 0, level: 2 },
+    { text: "Energia potencial gravitacional aumenta quando:", options: ["A altura aumenta", "A velocidade aumenta", "A massa diminui", "O trabalho é negativo"], correct: 0, level: 1 },
+    { text: "Uma tesoura é um exemplo de que tipo de máquina simples?", options: ["Alavanca de primeira classe dupla", "Polia móvel", "Plano inclinado", "Roda e eixo"], correct: 0, level: 2 },
+
+    // ── ENERGIAS RENOVÁVEIS (38 questões) ────────────────────────────
+    { text: "O que é energia renovável?", options: ["Energia de fonte que se regenera naturalmente", "Energia que não polui", "Energia barata de produzir", "Energia de origem nuclear"], correct: 0, level: 1 },
+    { text: "Qual das opções é uma fonte de energia renovável?", options: ["Energia solar", "Carvão mineral", "Petróleo", "Gás natural"], correct: 0, level: 1 },
+    { text: "A energia solar fotovoltaica converte:", options: ["Luz solar em eletricidade", "Calor em movimento", "Vento em eletricidade", "Água em hidrogênio"], correct: 0, level: 1 },
+    { text: "O efeito fotovoltaico foi explicado por:", options: ["Albert Einstein", "Nikola Tesla", "Thomas Edison", "James Watt"], correct: 0, level: 3 },
+    { text: "A energia eólica é gerada pelo aproveitamento de:", options: ["Vento", "Correntes oceânicas", "Calor interno da Terra", "Queda d'água"], correct: 0, level: 1 },
+    { text: "As turbinas eólicas convertem energia cinética do vento em:", options: ["Energia elétrica", "Energia química", "Energia térmica", "Energia potencial"], correct: 0, level: 1 },
+    { text: "A energia hidrelétrica provém de:", options: ["Queda d'água movendo turbinas", "Evaporação de lagos", "Marés lunares", "Chuvas ácidas"], correct: 0, level: 1 },
+    { text: "O Brasil gera a maior parte da sua eletricidade a partir de:", options: ["Energia hidrelétrica", "Energia solar", "Carvão", "Nuclear"], correct: 0, level: 2 },
+    { text: "A energia de biomassa provém de:", options: ["Matéria orgânica vegetal e animal", "Combustíveis fósseis", "Energia nuclear de baixa intensidade", "Radiação cósmica"], correct: 0, level: 2 },
+    { text: "O biogás é produzido pela decomposição de:", options: ["Matéria orgânica por bactérias (biodigestão)", "Carvão vegetal", "Óleo de cozinha", "Plástico reciclado"], correct: 0, level: 2 },
+    { text: "A energia geotérmica aproveita:", options: ["Calor interno da Terra", "Calor do Sol refletido no solo", "Temperatura dos oceanos", "Reações químicas do solo"], correct: 0, level: 2 },
+    { text: "Países como a Islândia usam energia geotérmica porque:", options: ["Têm alta atividade vulcânica e tectônica", "Têm grande extensão territorial", "Possuem muitos rios", "Têm forte vento costeiro"], correct: 0, level: 3 },
+    { text: "A energia das marés é chamada de energia:", options: ["Maremotriz", "Oceânica térmica", "Undimotriz", "Geohídrica"], correct: 0, level: 3 },
+    { text: "A energia das ondas do mar é chamada de:", options: ["Undimotriz", "Maremotriz", "Geotérmica", "Eólica offshore"], correct: 0, level: 3 },
+    { text: "O etanol produzido a partir da cana-de-açúcar é um exemplo de:", options: ["Biocombustível renovável", "Combustível fóssil", "Energia nuclear", "Energia solar indireta"], correct: 0, level: 2 },
+    { text: "A célula a combustível de hidrogênio gera eletricidade pela reação entre:", options: ["H₂ e O₂, produzindo água", "CO₂ e vapor d'água", "N₂ e O₂", "CH₄ e O₂"], correct: 0, level: 4 },
+    { text: "Uma das vantagens das energias renováveis é:", options: ["Baixa emissão de gases de efeito estufa", "Produção de energia ilimitada 24h", "Custo de instalação zero", "Independência climática total"], correct: 0, level: 2 },
+    { text: "O principal gás de efeito estufa emitido pela queima de combustíveis fósseis é:", options: ["CO₂", "O₂", "N₂", "H₂"], correct: 0, level: 2 },
+    { text: "A energia solar térmica é usada principalmente para:", options: ["Aquecimento de água", "Geração de eletricidade de alta tensão", "Produção de biogás", "Armazenamento de energia cinética"], correct: 0, level: 2 },
+    { text: "O painel solar fotovoltaico é feito principalmente de:", options: ["Silício semicondutor", "Alumínio condutor", "Cobre magnetizado", "Carbono ativado"], correct: 0, level: 3 },
+    { text: "A eficiência típica de um painel solar fotovoltaico comercial é:", options: ["15% a 22%", "80% a 90%", "50% a 60%", "1% a 5%"], correct: 0, level: 3 },
+    { text: "A energia eólica offshore é gerada:", options: ["Por turbinas instaladas no mar", "No interior de oceanos profundos", "Por ondas de tempestade", "Por correntes de ar frias"], correct: 0, level: 3 },
+    { text: "Angola tem grande potencial para energia solar porque:", options: ["Está em região tropical com alta radiação solar", "Tem muitos vulcões ativos", "É o país mais ventoso da África", "Possui grandes reservas de urânio"], correct: 0, level: 2 },
+    { text: "A região de Tômbwa em Angola é conhecida pelo potencial de energia:", options: ["Eólica", "Geotérmica", "Nuclear", "Hidrelétrica"], correct: 0, level: 2 },
+    { text: "A Barragem de Laúca no rio Kwanza é uma fonte de energia:", options: ["Hidrelétrica", "Eólica", "Solar", "Geotérmica"], correct: 0, level: 2 },
+    { text: "O que é uma rede elétrica inteligente (smart grid)?", options: ["Sistema que gerencia eletricidade com sensores e dados em tempo real", "Cabo de alta tensão moderno", "Bateria de grande capacidade", "Painel solar com GPS"], correct: 0, level: 4 },
+    { text: "Qual o principal desafio do armazenamento de energia solar?", options: ["Sol não brilha à noite; baterias têm custo elevado", "Painéis não produzem energia suficiente", "A eletricidade evapora ao armazenar", "Painéis pesam muito para instalar"], correct: 0, level: 3 },
+    { text: "A energia nuclear de fissão é considerada renovável?", options: ["Não; o urânio é finito", "Sim; a reação se renova", "Sim; não emite CO₂", "Não; é muito cara"], correct: 0, level: 3 },
+    { text: "A fusão nuclear (energia do futuro) usa como combustível principal:", options: ["Deutério e trítio (isótopos do hidrogênio)", "Urânio enriquecido", "Plutônio-239", "Hélio-4"], correct: 0, level: 5 },
+    { text: "O que é a Lei de Betz para turbinas eólicas?", options: ["Turbina pode capturar no máximo 59,3% da energia do vento", "Turbina transforma 100% do vento em eletricidade", "Velocidade mínima do vento é 10 m/s", "Turbinas funcionam apenas com vento constante"], correct: 0, level: 5 },
+    { text: "Em uma usina hidrelétrica, qual equipamento converte energia mecânica em elétrica?", options: ["Gerador (alternador)", "Transformador", "Turbina", "Compressor"], correct: 0, level: 3 },
+    { text: "A energia potencial da água represada é convertida em cinética ao:", options: ["Cair pela tubulação forçada (conduto)", "Evaporar ao sol", "Ser bombeada para cima", "Filtrar pelo solo"], correct: 0, level: 3 },
+    { text: "Qual fonte renovável é considerada mais adequada para zonas rurais isoladas em África?", options: ["Solar fotovoltaico com baterias", "Usina nuclear de pequeno porte", "Gás natural encanado", "Energia geotérmica"], correct: 0, level: 2 },
+    { text: "A conversão de biomassa em energia elétrica pode ocorrer por:", options: ["Queima controlada que move turbinas a vapor", "Dissolução química em água", "Exposição a radiação solar", "Compressão mecânica"], correct: 0, level: 3 },
+    { text: "O biogás é composto principalmente por:", options: ["Metano (CH₄) e CO₂", "Hidrogênio (H₂) e oxigênio (O₂)", "Nitrogênio (N₂) e argônio (Ar)", "Propano (C₃H₈) e butano (C₄H₁₀)"], correct: 0, level: 3 },
+    { text: "Qual grandeza física determina a potência de uma turbina eólica?", options: ["Velocidade do vento (potência ∝ v³)", "Temperatura do ar", "Pressão atmosférica", "Umidade relativa do ar"], correct: 0, level: 4 },
+    { text: "A energia solar pode ser armazenada usando:", options: ["Baterias de íon-lítio ou acumuladores", "Capacitores de papel", "Bobinas de cobre", "Tanques de água fria"], correct: 0, level: 3 },
+    { text: "A principal vantagem da energia eólica sobre a solar é:", options: ["Pode gerar energia também à noite", "Não precisa de manutenção", "Tem custo de instalação menor", "Não impacta o meio ambiente"], correct: 0, level: 2 },
+
+    // ── FORÇA E MASSA (37 questões) ──────────────────────────────────
+    { text: "O que é força?", options: ["Interação que pode alterar o estado de movimento de um corpo", "Energia armazenada em um objeto", "Massa multiplicada pela altura", "Pressão exercida por um fluido"], correct: 0, level: 1 },
+    { text: "A 1ª Lei de Newton (Inércia) afirma que:", options: ["Um corpo em repouso ou MRU permanece assim sem força resultante", "Força é proporcional à velocidade", "Toda ação tem reação igual e oposta", "Força = massa × aceleração"], correct: 0, level: 1 },
+    { text: "A 2ª Lei de Newton expressa que:", options: ["F = ma (força = massa × aceleração)", "Força é inversamente proporcional à massa", "Força = massa × velocidade", "Aceleração é constante para qualquer força"], correct: 0, level: 1 },
+    { text: "A 3ª Lei de Newton (ação e reação) diz que:", options: ["Para toda ação há uma reação igual, oposta e em corpos diferentes", "Força e reação agem no mesmo corpo", "Ação é sempre maior que reação", "Reação depende da massa dos corpos"], correct: 0, level: 1 },
+    { text: "Qual é a diferença entre massa e peso?", options: ["Massa é quantidade de matéria (kg); peso é força gravitacional (N)", "Massa e peso são a mesma coisa", "Peso é medido em quilogramas", "Massa depende da gravidade"], correct: 0, level: 1 },
+    { text: "Um corpo de 5 kg está sujeito a g = 10 m/s². Qual o seu peso?", options: ["50 N", "5 N", "50 kg", "10 N"], correct: 0, level: 1 },
+    { text: "O peso de um astronauta diminui na Lua porque:", options: ["A gravidade lunar é menor (~1,6 m/s²)", "Sua massa diminui no espaço", "Não há atmosfera na Lua", "A distância do Sol aumenta"], correct: 0, level: 2 },
+    { text: "A massa de um objeto é:", options: ["Constante em qualquer lugar do universo", "Variável conforme a gravidade", "Sempre igual ao peso", "Medida em Newtons"], correct: 0, level: 1 },
+    { text: "Um bloco de 10 kg recebe força de 30 N. Qual a aceleração resultante?", options: ["3 m/s²", "300 m/s²", "0,3 m/s²", "30 m/s²"], correct: 0, level: 2 },
+    { text: "O que é força resultante?", options: ["Soma vetorial de todas as forças que agem sobre um corpo", "Força máxima aplicada", "Diferença entre peso e normal", "Força de atrito"], correct: 0, level: 2 },
+    { text: "Quando a força resultante sobre um corpo é zero, o corpo:", options: ["Está em equilíbrio (repouso ou MRU)", "Desacelera rapidamente", "Muda de direção", "Perde massa"], correct: 0, level: 2 },
+    { text: "A força de atrito depende de:", options: ["Coeficiente de atrito e força normal", "Velocidade do objeto apenas", "Massa e altura", "Temperatura e pressão"], correct: 0, level: 2 },
+    { text: "A força normal é:", options: ["Força perpendicular à superfície de contato", "Igual ao peso sempre", "A força de atrito estático", "Uma força horizontal"], correct: 0, level: 2 },
+    { text: "O coeficiente de atrito cinético é geralmente:", options: ["Menor que o coeficiente de atrito estático", "Maior que o estático", "Igual ao estático", "Zero para superfícies lisas"], correct: 0, level: 3 },
+    { text: "A Lei da Gravitação Universal de Newton diz que a força gravitacional entre dois corpos é:", options: ["Proporcional às massas e inversamente proporcional ao quadrado da distância", "Proporcional às massas e à distância", "Independente da massa", "Igual ao peso dos corpos"], correct: 0, level: 3 },
+    { text: "A força elástica de uma mola é descrita pela Lei de Hooke:", options: ["F = kx (força = constante × deformação)", "F = mv² / r", "F = ma", "F = qE"], correct: 0, level: 3 },
+    { text: "A constante elástica k de uma mola representa:", options: ["A rigidez da mola (N/m)", "A massa da mola", "O comprimento natural", "A energia armazenada"], correct: 0, level: 3 },
+    { text: "A força centrípeta em um movimento circular é:", options: ["Dirigida ao centro da trajetória", "Tangente à trajetória", "Oposta à velocidade", "Igual à força gravitacional"], correct: 0, level: 3 },
+    { text: "A força centrípeta é calculada por:", options: ["Fc = mv²/r", "Fc = ma", "Fc = mgh", "Fc = kx"], correct: 0, level: 3 },
+    { text: "Na queda livre, desconsiderando o ar, todos os corpos caem com:", options: ["A mesma aceleração (g)", "Aceleração proporcional à massa", "Velocidade constante", "Aceleração zero"], correct: 0, level: 2 },
+    { text: "O impulso de uma força é calculado por:", options: ["I = F × Δt", "I = m × v", "I = F / t", "I = W / t"], correct: 0, level: 3 },
+    { text: "O teorema impulso-quantidade de movimento afirma:", options: ["I = ΔQ (impulso = variação do momento linear)", "Impulso = trabalho", "Momento = força × tempo²", "Impulso = energia cinética"], correct: 0, level: 3 },
+    { text: "Momento linear (quantidade de movimento) é dado por:", options: ["p = mv", "p = ma", "p = Ft²", "p = W/v"], correct: 0, level: 2 },
+    { text: "Em uma colisão perfeitamente elástica:", options: ["Conservam-se quantidade de movimento e energia cinética", "Apenas o momento é conservado", "Os corpos se unem após o choque", "A energia cinética aumenta"], correct: 0, level: 4 },
+    { text: "Em uma colisão perfeitamente inelástica:", options: ["Os corpos se unem e o momento linear se conserva", "A energia cinética se conserva", "Os corpos ricocheteiam com mesma velocidade", "Toda energia é conservada"], correct: 0, level: 4 },
+    { text: "A pressão é definida como:", options: ["Força por unidade de área (P = F/A)", "Força × área", "Massa × aceleração × área", "Energia por volume"], correct: 0, level: 2 },
+    { text: "Qual é a unidade de pressão no SI?", options: ["Pascal (Pa = N/m²)", "Newton (N)", "Bar", "Quilopascal (kPa)"], correct: 0, level: 1 },
+    { text: "A força de empuxo sobre um corpo submerso é igual a:", options: ["Peso do fluido deslocado (Princípio de Arquimedes)", "Peso do próprio corpo", "Peso × volume", "Pressão × massa"], correct: 0, level: 2 },
+    { text: "Um corpo flutua quando:", options: ["O empuxo é igual ou maior que seu peso", "Sua massa é menor que a da água", "Seu volume é menor que o da água", "A força de atrito é nula"], correct: 0, level: 2 },
+    { text: "A força de arrasto aerodinâmica depende principalmente de:", options: ["Velocidade ao quadrado, área frontal e forma do corpo", "Massa e altura do objeto", "Temperatura e pressão do ar apenas", "Rigidez da superfície"], correct: 0, level: 4 },
+    { text: "Torque (momento de uma força) é calculado por:", options: ["τ = F × d (força × distância ao pivô)", "τ = ma", "τ = mv²", "τ = P × t"], correct: 0, level: 3 },
+    { text: "Para um corpo em equilíbrio rotacional, a soma dos torques é:", options: ["Zero", "Igual ao peso", "Igual à força resultante", "Máxima"], correct: 0, level: 3 },
+    { text: "O centro de gravidade de um objeto é:", options: ["O ponto onde o peso total parece concentrado", "O centro geométrico sempre", "O ponto mais pesado", "O ponto de maior pressão"], correct: 0, level: 2 },
+    { text: "A força de tensão em uma corda ideal (sem massa) tem valor:", options: ["Igual em todos os pontos da corda", "Maior próximo ao objeto pendurado", "Zero no centro da corda", "Proporcional ao comprimento"], correct: 0, level: 3 },
+    { text: "Um objeto de 2 kg é empurrado com força de 10 N e sofre atrito de 4 N. Qual a aceleração?", options: ["3 m/s²", "5 m/s²", "7 m/s²", "2 m/s²"], correct: 0, level: 2 },
+    { text: "A inércia de um corpo é proporcional à sua:", options: ["Massa", "Velocidade", "Peso", "Área superficial"], correct: 0, level: 1 },
+    { text: "Dois corpos de massas diferentes caem do mesmo lugar no vácuo. Qual chega primeiro?", options: ["Chegam ao mesmo tempo (mesma aceleração g)", "O mais pesado chega primeiro", "O mais leve chega primeiro", "Depende da forma do objeto"], correct: 0, level: 2 }
+];
+
+// ============================================================
+// LISTA DE FRASES MOTIVACIONAIS (20 frases)
+// ============================================================
+const motivationalMessages = [
+    "✨ A jornada de mil quilômetros começa com um único passo. Este é o seu!",
+    "🧠 Cada acerto é uma vitória do seu conhecimento! Continue assim!",
+    "⚡ A Física está em tudo! Hoje você vai dominar seus segredos.",
+    "🎯 Foco e determinação! Você pode chegar ao nível máximo!",
+    "🌟 Grandes mentes não nascem prontas, elas são construídas questão por questão.",
+    "🚀 Errar faz parte do aprendizado. Cada erro te deixa mais forte!",
+    "💪 Acredite no seu potencial! Você é capaz de acertar todas!",
+    "📚 Conhecimento é poder. Cada pergunta respondida te torna mais sábio.",
+    "🔥 Mantenha a chama da curiosidade acesa! A ciência espera por você.",
+    "🏆 Não desista! Os maiores gênios erraram antes de acertar.",
+    "🎓 Você está construindo seu futuro. Cada resposta conta!",
+    "🧘 Respire, foque e confie no que você aprendeu. Você consegue!",
+    "💡 Uma mente curiosa nunca se cansa de aprender. Continue explorando!",
+    "⏳ O tempo investido em conhecimento é o melhor investimento que existe.",
+    "🦾 Você é mais inteligente do que imagina. Prove isso para si mesmo!",
+    "🎯 Concentração total! Este é o momento de brilhar.",
+    "🌈 A física explica o mundo. Você está prestes a entendê-lo melhor.",
+    "⚙️ Engrenagem por engrenagem, você constrói seu conhecimento!",
+    "📖 Cada questão é uma página do livro da sabedoria. Vire-as com orgulho!",
+    "⭐ O céu não é o limite quando você tem conhecimento. Voe alto!"
+];
+
+// Função para obter uma frase motivacional aleatória
+function getRandomMotivationalMessage() {
+    const randomIndex = Math.floor(Math.random() * motivationalMessages.length);
+    return motivationalMessages[randomIndex];
+}
+
+function generateFullQuiz() {
+    let all = [...baseQuestions];
+
+    for (let i = 0; i < 60; i++) {
+        const idx = all.length;
+        const lvl = (idx % 7) + 1;
+        const massa = 10 + (i % 30);
+        const altura = 5 + (i % 40);
+        all.push({
+            text: `Um corpo de ${massa} kg está a ${altura} m de altura. Qual a energia potencial? (g=10 m/s²)`,
+            options: [
+                `${massa * 10 * altura} J`,
+                `${massa * altura} J`,
+                `${massa * 10 * altura + 50} J`,
+                `${massa * 5} J`
+            ],
+            correct: 0,
+            level: Math.min(7, lvl)
+        });
+
+        const dist = 80 + (i % 300);
+        const tempo = 2 + (i % 5);
+        all.push({
+            text: `Um carro percorre ${dist} km em ${tempo} horas. Qual a velocidade média?`,
+            options: [
+                `${(dist / tempo).toFixed(1)} km/h`,
+                `${(dist / tempo + 20).toFixed(1)} km/h`,
+                `${dist * tempo} km/h`,
+                `${dist - tempo} km/h`
+            ],
+            correct: 0,
+            level: Math.min(7, lvl + 1)
+        });
+
+        const potencia = 20 + (i % 100);
+        const horas = 2 + (i % 12);
+        all.push({
+            text: `Uma lâmpada de ${potencia} W fica ligada ${horas} horas. Quantos kWh consome?`,
+            options: [
+                `${(potencia * horas / 1000).toFixed(3)} kWh`,
+                `${potencia * horas} kWh`,
+                `${(potencia / 1000).toFixed(3)} kWh`,
+                `${horas} kWh`
+            ],
+            correct: 0,
+            level: Math.min(7, lvl + 1)
+        });
+
+        const tensao = 50 + (i % 150);
+        const corrente = 2 + (i % 20);
+        all.push({
+            text: `Qual a resistência de um resistor com ${tensao} V e corrente de ${corrente} A?`,
+            options: [
+                `${(tensao / corrente).toFixed(1)} Ω`,
+                `${tensao * corrente} Ω`,
+                `${tensao + corrente} Ω`,
+                `10 Ω`
+            ],
+            correct: 0,
+            level: Math.min(7, lvl + 2)
+        });
+    }
+
+const extras = [
+        { text: "Qual fenômeno explica a formação do arco-íris?", options: ["Refração e reflexão interna", "Difração", "Polarização", "Interferência"], correct: 0, level: 3 },
+        { text: "Segundo a Lei de Coulomb, a força elétrica entre duas cargas é:", options: ["Inversamente proporcional ao quadrado da distância", "Diretamente proporcional à distância", "Independente da distância", "Proporcional à massa"], correct: 0, level: 4 },
+        { text: "O que é um capacitor?", options: ["Componente que armazena carga elétrica", "Componente que amplifica corrente", "Componente que retifica tensão", "Componente que gera energia"], correct: 0, level: 4 },
+        { text: "A indutância mede a capacidade de:", options: ["Armazenar energia no campo magnético", "Armazenar carga elétrica", "Dissipar energia em calor", "Amplificar tensão"], correct: 0, level: 5 },
+        { text: "O que é ressonância em sistemas físicos?", options: ["Máxima transferência de energia em frequência natural", "Reflexão total de ondas", "Absorção máxima de luz", "Equilíbrio térmico"], correct: 0, level: 5 },
+        { text: "A força de Lorentz atua sobre:", options: ["Cargas em movimento em campo magnético", "Massas em repouso", "Dipolos elétricos", "Ondas eletromagnéticas"], correct: 0, level: 5 },
+        { text: "A polarização é uma propriedade das ondas:", options: ["Transversais", "Longitudinais", "Mecânicas", "Sonoras"], correct: 0, level: 4 },
+        { text: "A fissão nuclear libera energia ao:", options: ["Dividir núcleos pesados", "Fundir núcleos leves", "Excitar elétrons", "Emitir fótons"], correct: 0, level: 6 },
+        { text: "Na fusão nuclear, ocorre:", options: ["União de núcleos leves com liberação de energia", "Divisão de núcleos pesados", "Emissão de elétrons", "Absorção de nêutrons"], correct: 0, level: 6 },
+        { text: "A radiação alfa é composta por:", options: ["Núcleos de hélio (2p + 2n)", "Elétrons de alta energia", "Fótons de alta frequência", "Nêutrons livres"], correct: 0, level: 5 }
+    ];
+
+    while (all.length < 1250) {
+        for (const e of extras) {
+            if (all.length >= 1250) break;
+            all.push({ ...e });
+        }
+    }
+
+    // Embaralhar mantendo leve ordenação por nível
+    all.sort((a, b) => (a.level - b.level) + (Math.random() * 0.4 - 0.2));
+    return all;
+}
+
+const MASTER_QUESTIONS = generateFullQuiz();
+console.log("✅ Total de questões: " + MASTER_QUESTIONS.length);
+
+// ========== ESTADO DO JOGO ==========
+let gameActive      = false;
+let currentQuestions = [];
+let currentIndex    = 0;
+let currentScore    = 0;
+let currentLevel    = 1;
+let answerLocked    = false;
+let correctStreak   = 0;
+
+// Elementos DOM
+const questionEl    = document.getElementById("questionText");
+const optionsDiv    = document.getElementById("optionsContainer");
+const scoreSpan     = document.getElementById("scoreValue");
+const levelSpan     = document.getElementById("levelValue");
+const qIdxSpan      = document.getElementById("qIndexDisplay");
+const totalSpan     = document.getElementById("totalQuestions");
+const feedbackDiv   = document.getElementById("feedbackArea");
+const startResetBtn = document.getElementById("startResetBtn");
+
+// ========== FUNDO DINÂMICO ==========
+function updateBackground() {
+    document.body.className = '';
+    document.body.classList.add('bg-lvl' + Math.min(7, currentLevel));
+}
+
+// ========== ATUALIZAR HUD ==========
+function updateUI() {
+    scoreSpan.innerText = currentScore;
+    const labels = ["","🌱 Iniciante","🌿 Básico","⚡ Intermediário","🔬 Avançado","🚀 Expert","🌌 Mestre","🔥 Lendário"];
+    levelSpan.innerText = currentLevel + " " + (labels[currentLevel] || "");
+    qIdxSpan.innerText  = currentIndex;
+    totalSpan.innerText = currentQuestions.length;
+    updateBackground();
+}
+
+// ========== CARREGAR PERGUNTA ==========
+function loadCurrentQuestion() {
+    if (!gameActive) return;
+
+    if (currentIndex >= currentQuestions.length) {
+        questionEl.innerHTML = "🏆 PARABÉNS! VOCÊ COMPLETOU TODAS AS QUESTÕES! 🎉";
+        optionsDiv.innerHTML  = "";
+        feedbackDiv.innerHTML = "🌟 Você dominou a Física! Pontuação final: " + currentScore + " pts. Clique em REINICIAR para jogar novamente.";
+        startResetBtn.innerText = "🔄 REINICIAR JOGO";
+        startResetBtn.className = "action-btn restart-btn";
+        gameActive = false;
+        return;
+    }
+
+    answerLocked = false;
+    const q = currentQuestions[currentIndex];
+
+    // Atualizar texto da pergunta
+    questionEl.innerText = q.text;
+
+    // Limpar opções anteriores
+    optionsDiv.innerHTML = "";
+
+    const labels = ["A", "B", "C", "D"];
+
+    // Criar botões de opção (embaralhar exibição mas manter rastreio do correto)
+    const shuffled = q.options.map((text, i) => ({ text, originalIdx: i }));
+    // Embaralho leve para variedade visual
+    shuffled.sort(() => Math.random() - 0.5);
+
+    const correctOriginalIdx = q.correct; // índice correto no array original
+
+    shuffled.forEach((opt, displayIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="prefix">${labels[displayIdx]}</span> ${opt.text}`;
+        btn.addEventListener("click", () => handleAnswer(btn, opt.originalIdx, correctOriginalIdx, shuffled));
+        optionsDiv.appendChild(btn);
+    });
+
+    feedbackDiv.innerHTML = "💡 Escolha a alternativa correta!";
+    feedbackDiv.style.color = "#ffeaac";
+
+    updateUI();
+}
+
+// ========== PROCESSAR RESPOSTA ==========
+function handleAnswer(clickedBtn, selectedOrigIdx, correctOrigIdx, shuffled) {
+    if (answerLocked) return;
+    answerLocked = true;
+
+    // Desabilitar todos os botões
+    const allBtns = optionsDiv.querySelectorAll(".option-btn");
+    allBtns.forEach(b => b.disabled = true);
+
+    const isCorrect = (selectedOrigIdx === correctOrigIdx);
+
+    // Marcar correto e errado visualmente
+    allBtns.forEach((btn, i) => {
+        if (shuffled[i].originalIdx === correctOrigIdx) {
+            btn.classList.add("correct");
+        }
+    });
+
+    if (!isCorrect) {
+        clickedBtn.classList.add("wrong");
+    }
+
+    if (isCorrect) {
+        correctStreak++;
+        const bonus = correctStreak >= 3 ? 20 : 10; // bônus por sequência
+        currentScore += bonus;
+        if (currentLevel < 7) currentLevel++;
+        feedbackDiv.innerHTML = correctStreak >= 3
+            ? `🔥 SEQUÊNCIA DE ${correctStreak}! +${bonus} pontos!`
+            : "✅ CORRETO! +10 pontos!";
+        feedbackDiv.style.color = "#80ffaa";
+    } else {
+        correctStreak = 0;
+        currentScore  = Math.max(0, currentScore - 5);
+        if (currentLevel > 1) currentLevel--;
+        feedbackDiv.innerHTML = "❌ ERRADO! -5 pontos. Continue tentando!";
+        feedbackDiv.style.color = "#ff8888";
+    }
+
+    updateUI();
+
+    // Avançar para próxima pergunta após delay
+    setTimeout(() => {
+        currentIndex++;
+        loadCurrentQuestion();
+    }, 1800);
+}
+
+// ========== INICIAR / REINICIAR ==========
+function startGame() {
+    currentIndex    = 0;
+    currentScore    = 0;
+    currentLevel    = 1;
+    answerLocked    = false;
+    correctStreak   = 0;
+    gameActive      = true;
+
+    // Selecionar subset aleatório de 100 questões para a sessão
+    const shuffled = [...MASTER_QUESTIONS].sort(() => Math.random() - 0.5);
+    currentQuestions = shuffled.slice(0, 100);
+
+    startResetBtn.innerText   = "🔄 REINICIAR";
+    startResetBtn.className   = "action-btn restart-btn";
+
+    // Exibir frase motivacional aleatória ao iniciar
+    const motivationalMsg = getRandomMotivationalMessage();
+    feedbackDiv.innerHTML = `🚀 ${motivationalMsg}`;
+    feedbackDiv.style.color = "#ffeaac";
+
+    // Atualizar o texto inicial do cabeçalho com a frase motivacional
+    questionEl.innerHTML = `✨ "${motivationalMsg}" ✨`;
+
+    loadCurrentQuestion();
+}
+
+// ========== EVENTOS ==========
+startResetBtn.addEventListener("click", startGame);
+
+// Exibir total de questões no header ao carregar
+totalSpan.innerText = MASTER_QUESTIONS.length;
+</script>
+</body>
+</html>
+```
